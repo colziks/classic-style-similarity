@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stylo-ru"
+version = "0.1.0"
+description = "Стилометрический анализ: сходство текста с русскими классиками (SupCon + RuBERT)"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "pandas", "scikit-learn", "pyyaml", "tqdm",
+  "torch", "transformers", "sentence-transformers",
+  "natasha", "umap-learn", "shap", "matplotlib", "plotly",
+]
+
+[project.optional-dependencies]
+demo = ["streamlit", "fastapi", "uvicorn"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,3 @@
+work_id,author,title,year,text_path
+# Пример (удалить). Один work_id = одно произведение, без переводов и соавторства.
+# pushkin_001,Пушкин,Капитанская дочка,1836,data/raw/pushkin/kapitanskaya_dochka.txt

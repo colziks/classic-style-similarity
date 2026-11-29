@@ -1,0 +1,22 @@
+seed: 42
+data:
+  metadata: data/metadata.csv     # work_id, author, title, year, text_path
+  splits_dir: data/splits
+  chunk_sentences: 8              # размер чанка (в предложениях)
+  chunk_stride: 8
+  min_chunk_chars: 200
+model:
+  encoder: DeepPavlov/rubert-base-cased
+  max_len: 256
+  proj_dim: 128
+loss:
+  name: supcon                    # supcon | triplet
+  temperature: 0.1
+train:
+  batch_size: 32
+  epochs: 5
+  lr: 2.0e-5
+  device: auto
+inference:
+  top_k: 3
+  softmax_temp: 0.05              # температура для перевода cos-sim в проценты
