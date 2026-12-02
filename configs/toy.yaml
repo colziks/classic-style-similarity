@@ -1,0 +1,27 @@
+# ТОЛЬКО для отладки пайплайна на синтетическом корпусе
+seed: 42
+report_dir: data/toy/reports       # сюда пишутся метрики и train_log.csv
+data:
+  metadata: data/metadata.csv     # work_id, author, title, year, text_path
+  splits_dir: data/toy/splits
+  chunk_sentences: 4              # размер чанка (в предложениях)
+  chunk_stride: 4
+  min_chunk_chars: 100
+model:
+  encoder: DeepPavlov/rubert-base-cased
+  max_len: 128
+  proj_dim: 128
+loss:
+  name: supcon                    # supcon | triplet
+  temperature: 0.1
+train:
+  batch_size: 12
+  epochs: 2
+  lr: 2.0e-5
+  device: auto
+inference:
+  top_k: 3
+  softmax_temp: 0.05              # температура для перевода cos-sim в проценты
+eval:
+  centroid_max_per_author: 200   # чанков train на автора для центроидов
+  batch_size: 32

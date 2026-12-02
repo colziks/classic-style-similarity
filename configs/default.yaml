@@ -1,4 +1,5 @@
 seed: 42
+report_dir: reports       # сюда пишутся метрики и train_log.csv
 data:
   metadata: data/metadata.csv     # work_id, author, title, year, text_path
   splits_dir: data/splits
@@ -20,3 +21,6 @@ train:
 inference:
   top_k: 3
   softmax_temp: 0.05              # температура для перевода cos-sim в проценты
+eval:
+  centroid_max_per_author: 200   # чанков train на автора для центроидов
+  batch_size: 32

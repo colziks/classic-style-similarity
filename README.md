@@ -14,7 +14,12 @@ make baseline     # TF-IDF + LogReg
 make train        # RuBERT + SupCon
 make demo         # Streamlit
 make test
+
+# отладка пайплайна без реального корпуса (синтетика, метрики ничего не значат)
+make toy          # генерация + сплит + baseline
+make toy-train    # RuBERT + SupCon на синтетике
 ```
+На Windows без `make` запускайте команды из `Makefile` напрямую (`python -m stylo...`).
 
 ## Структура
 ```
