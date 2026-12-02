@@ -1,33 +1,36 @@
-"""Baseline (MLE): char n-gram TF-IDF + LogReg. Метрики: accuracy, Recall@3, macro-F1."""
+"""Baseline (MLE): char n-gram TF-IDF + LogReg. Метрики: accuracy, macro-F1, Recall@3."""
 import argparse
+import json
+from pathlib import Path
 
-import numpy as np
-import yaml
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, f1_score
 
-from stylo.data.dataset import load_chunks
-
-
-def recall_at_k(proba: np.ndarray, y_true: np.ndarray, classes: np.ndarray, k: int = 3) -> float:
-    topk = classes[np.argsort(-proba, axis=1)[:, :k]]
-    return float(np.mean([y in row for y, row in zip(y_true, topk)]))
+from stylo.config import load_config
+from stylo.data.dataset import check_chunks, load_chunks
+from stylo.eval import evaluate
 
 
-def main(cfg_path: str):
-    cfg = yaml.safe_load(open(cfg_path))
+def run_baseline(cfg: dict) -> dict:
     d = cfg["data"]
     path = f"{d['splits_dir']}/works_split.csv"
-    tr = load_chunks(path, "train", d["chunk_sentences"], d["chunk_stride"], d["min_chunk_chars"])
-    te = load_chunks(path, "test", d["chunk_sentences"], d["chunk_stride"], d["min_chunk_chars"])
+    args = (d["chunk_sentences"], d["chunk_stride"], d["min_chunk_chars"])
+    tr, te = load_chunks(path, "train", *args), load_chunks(path, "test", *args)
+    check_chunks(tr, te, "test")
     vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), sublinear_tf=True, max_features=300_000)
     Xtr, Xte = vec.fit_transform(tr.text), vec.transform(te.text)
     clf = LogisticRegression(max_iter=2000, class_weight="balanced").fit(Xtr, tr.author)
-    pred, proba = clf.predict(Xte), clf.predict_proba(Xte)
-    print("accuracy :", accuracy_score(te.author, pred))
-    print("macro-F1 :", f1_score(te.author, pred, average="macro"))
-    print("recall@3 :", recall_at_k(proba, te.author.to_numpy(), clf.classes_, cfg["inference"]["top_k"]))
+    return evaluate(clf.predict_proba(Xte), te.author.to_numpy(), te.work_id.to_numpy(),
+                    clf.classes_, cfg["inference"]["top_k"])
+
+
+def main(cfg_path: str):
+    cfg = load_config(cfg_path)
+    res = run_baseline(cfg)
+    for level, m in res.items():
+        print(level, {k: round(v, 4) if isinstance(v, float) else v for k, v in m.items()})
+    out = Path(cfg.get("report_dir", "reports")); out.mkdir(parents=True, exist_ok=True)
+    (out / "metrics_baseline.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":

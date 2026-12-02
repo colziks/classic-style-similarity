@@ -1,0 +1,25 @@
+Metadata-Version: 2.4
+Name: stylo-ru
+Version: 0.1.0
+Summary: Стилометрический анализ: сходство текста с русскими классиками (SupCon + RuBERT)
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: scikit-learn
+Requires-Dist: pyyaml
+Requires-Dist: tqdm
+Requires-Dist: torch
+Requires-Dist: transformers
+Requires-Dist: sentence-transformers
+Requires-Dist: natasha
+Requires-Dist: umap-learn
+Requires-Dist: shap
+Requires-Dist: matplotlib
+Requires-Dist: plotly
+Provides-Extra: demo
+Requires-Dist: streamlit; extra == "demo"
+Requires-Dist: fastapi; extra == "demo"
+Requires-Dist: uvicorn; extra == "demo"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: ruff; extra == "dev"

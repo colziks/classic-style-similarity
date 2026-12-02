@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
+checkpoints/
 .env
 # данные и артефакты не коммитим (кроме .gitkeep и метаданных)
 data/raw/*
@@ -10,9 +11,9 @@ data/processed/*
 data/splits/*
 !data/**/.gitkeep
 !data/metadata.csv
-checkpoints/
 *.pt
 *.bin
 *.safetensors
 wandb/
 .DS_Store
+data/toy/
